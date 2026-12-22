@@ -20,13 +20,17 @@ public class PlayerController : MonoBehaviour
     private InputAction sprintAction;
     private InputAction jumpAction;
     private InputAction crouchAction;
-    private InputAction cancelAction;
     private float pitch;
     private float verticalSpeed;
     private float defaultHeight;
     private bool isCrouching = false;
- 
 
+    public float LookSensitivity
+    {
+        get => lookSensitivity;
+        set => lookSensitivity = value;
+    }
+ 
     void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -36,7 +40,6 @@ public class PlayerController : MonoBehaviour
         sprintAction = InputSystem.actions.FindAction("Player/Sprint");
         jumpAction = InputSystem.actions.FindAction("Player/Jump");
         crouchAction = InputSystem.actions.FindAction("Player/Crouch");
-        cancelAction = InputSystem.actions.FindAction("UI/Cancel");
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -45,18 +48,10 @@ public class PlayerController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    private void loadMenu()
-    {
-        if (cancelAction.WasPressedThisFrame())
-        {
-            SceneManager.LoadScene("Menu");
-        }
-    }
 
     // Update is called once per frame
     void Update()
     {
-        loadMenu();
         Vector2 look = lookAction.ReadValue<Vector2>() * lookSensitivity;
         transform.Rotate(0f, look.x,0f);
         pitch = Math.Clamp(pitch - look.y, -80f, 80f);
